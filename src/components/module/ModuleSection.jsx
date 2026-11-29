@@ -1,19 +1,15 @@
-import { useParams } from "react-router-dom";
-import { Navigate } from "react-router-dom";
+import { useParams, Navigate } from 'react-router-dom';
 
-import { useGetModuleByIdQuery } from "../../store/services/api";
-import { useGetModulesQuery } from "../../store/services/api";
+import { useGetModuleByIdQuery, useGetModulesQuery } from '../../store/services/api';
 
-import Loader from "../ui/Loader";
-import ErrorMessage from "../ui/ErrorMessage";
+import Loader from '../ui/Loader';
+import ErrorMessage from '../ui/ErrorMessage';
 
-import VideoModal from "../ui/VideoModal";
-
-import { AppShell } from "../layout/AppShell";
-import { ModuleBadgeList } from "./ModuleBadgeList";
-import { ModuleVideoPair } from "./ModuleVideoPair";
-import { PdfDownloadButton } from "./PdfDownloadButton";
-import { ModuleBottomNav } from "./ModuleBottomNav";
+import { AppShell } from '../layout/AppShell';
+import { ModuleBadgeList } from './ModuleBadgeList';
+import { ModuleVideoPair } from './ModuleVideoPair';
+import { PdfDownloadButton } from './PdfDownloadButton';
+import { ModuleBottomNav } from './ModuleBottomNav';
 
 export function ModuleSection() {
   const { modulesId } = useParams();
@@ -33,7 +29,7 @@ export function ModuleSection() {
   }
 
   if (isError && error?.status === 404) {
-    return <Navigate to={"/modules/1"} />;
+    return <Navigate to={'/modules/1'} />;
   }
 
   if (isError) {
@@ -41,12 +37,7 @@ export function ModuleSection() {
   }
 
   if (!data || Object.keys(data).length === 0) {
-    return (
-      <ErrorMessage
-        fullScreen={true}
-        message={`Не удалось найти модуль ${modulesId}`}
-      />
-    );
+    return <ErrorMessage fullScreen={true} message={`Не удалось найти модуль ${modulesId}`} />;
   }
 
   const {
@@ -123,9 +114,7 @@ export function ModuleSection() {
 
           {/* Форма/Кнопка "How are you showing up?" */}
           <div className="mb-6 flex max-w-md items-center justify-between rounded-lg border border-brand-gray-light p-5">
-            <span className="font-extrabold text-black text-sm">
-              How are you showing up?
-            </span>
+            <span className="font-extrabold text-black text-sm">How are you showing up?</span>
             <button
               type="button"
               className="size-7 rounded-full bg-brand-green-alt flex items-center justify-center text-white shrink-0"
@@ -142,11 +131,7 @@ export function ModuleSection() {
           </div>
 
           {/* Скачивание PDF */}
-          <PdfDownloadButton
-            pdfUrl={pdfUrl}
-            pdfName={pdfName}
-            pdfDescription={pdfDescription}
-          />
+          <PdfDownloadButton pdfUrl={pdfUrl} pdfName={pdfName} pdfDescription={pdfDescription} />
         </div>
         {/* Нижний бар навигации (прибит к низу правой колонки) */}
         <ModuleBottomNav

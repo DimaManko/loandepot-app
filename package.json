@@ -9,7 +9,9 @@
     "dev": "concurrently -n \"vite,backend\" -c \"cyan,magenta\" -k \"npm run dev:vite\" \"npm run dev:backend\"",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "lint:fix": "oxlint --fix",
+    "preview": "vite preview",
+    "prepare": "husky"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
@@ -28,9 +30,19 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
     "concurrently": "^10.0.5",
+    "husky": "^9.1.7",
     "json-server": "^1.0.0-beta.15",
+    "lint-staged": "^16.4.0",
     "oxlint": "^1.75.0",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.3",
     "vite": "^8.2.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "oxlint --fix",
+      "prettier --write"
+    ],
+    "*.{css,json,md}": "prettier --write"
   }
 }
