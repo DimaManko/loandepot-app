@@ -2,7 +2,6 @@ export function HeroContent({ subtitle, ctaText, onOpenVideoModal }) {
   return (
     <div className="grid flex-1 grid-cols-1 lg:grid-cols-[1fr_1.1fr]">
       {/* Левая часть: Текст */}
-      {/* Заменили justify-center на justify-start и добавили pt-12 для смещения вверх */}
       <div className="flex flex-col justify-start pt-12 px-10 lg:px-20 lg:pt-6">
         <h1 className="whitespace-nowrap text-[36px] font-black leading-[1.05] tracking-tight md:text-[48px] lg:text-[58px]">
           Show Up: <span className="text-brand-purple">Evolve</span>
