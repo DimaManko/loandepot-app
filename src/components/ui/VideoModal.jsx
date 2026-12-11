@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
-import ReactPlayer from "react-player";
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import ReactPlayer from 'react-player';
 
 /**
  * UI-компонент модального окна с видео (чистая верстка).
@@ -30,19 +30,19 @@ export function VideoModal({
   }
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
+      if (e.key === 'Escape') {
         onCloseVideoModal();
       }
     };
 
     if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     }
 
     return () => {
-      document.body.style.overflow = "unset";
-      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onCloseVideoModal]);
   return isOpen

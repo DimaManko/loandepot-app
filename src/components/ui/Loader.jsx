@@ -15,34 +15,34 @@
  * - size: размер индикатора "sm" | "md" | "lg" (по умолчанию "md").
  */
 export function Loader({
-  variant = "spinner",
-  label = "Загрузка...",
+  variant = 'spinner',
+  label = 'Загрузка...',
   showLabel = true,
   fullScreen = false,
-  className = "",
-  size = "md",
+  className = '',
+  size = 'md',
 }) {
   const sizeClasses = {
-    sm: "size-5 border-2",
-    md: "size-10 border-[3px]",
-    lg: "size-14 border-4",
+    sm: 'size-5 border-2',
+    md: 'size-10 border-[3px]',
+    lg: 'size-14 border-4',
   };
 
   const dotSizeClasses = {
-    sm: "size-2",
-    md: "size-3",
-    lg: "size-4",
+    sm: 'size-2',
+    md: 'size-3',
+    lg: 'size-4',
   };
 
   const labelSizeClasses = {
-    sm: "text-xs",
-    md: "text-sm",
-    lg: "text-base",
+    sm: 'text-xs',
+    md: 'text-sm',
+    lg: 'text-base',
   };
 
   const containerClasses = fullScreen
-    ? "fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white/80 backdrop-blur-sm"
-    : "flex flex-col items-center justify-center gap-4";
+    ? 'fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white/80 backdrop-blur-sm'
+    : 'flex flex-col items-center justify-center gap-4';
 
   return (
     <div
@@ -51,13 +51,13 @@ export function Loader({
       aria-busy="true"
       className={`${containerClasses} ${className}`}
     >
-      {variant === "spinner" && (
+      {variant === 'spinner' && (
         <div
           className={`${sizeClasses[size]} animate-spin rounded-full border-brand-gray-light border-t-brand-purple`}
         />
       )}
 
-      {variant === "dots" && (
+      {variant === 'dots' && (
         <div className="flex items-center gap-2">
           {[0, 1, 2].map((i) => (
             <span
@@ -69,7 +69,7 @@ export function Loader({
         </div>
       )}
 
-      {variant === "skeleton" && (
+      {variant === 'skeleton' && (
         <div className="w-full max-w-md space-y-4">
           <div className="h-4 w-3/4 animate-pulse rounded bg-brand-gray-light" />
           <div className="h-4 w-full animate-pulse rounded bg-brand-gray-light" />
@@ -79,9 +79,7 @@ export function Loader({
       )}
 
       {showLabel && (
-        <span
-          className={`${labelSizeClasses[size]} font-semibold tracking-wide text-brand-gray`}
-        >
+        <span className={`${labelSizeClasses[size]} font-semibold tracking-wide text-brand-gray`}>
           {label}
         </span>
       )}

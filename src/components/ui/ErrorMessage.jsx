@@ -10,30 +10,24 @@
  * - className: дополнительные классы для корневого контейнера.
  */
 export function ErrorMessage({
-  title = "Что-то пошло не так",
-  message = "Не удалось загрузить данные. Попробуйте ещё раз.",
+  title = 'Что-то пошло не так',
+  message = 'Не удалось загрузить данные. Попробуйте ещё раз.',
   error,
   onRetry,
   fullScreen = false,
-  className = "",
+  className = '',
 }) {
   // Извлекаем статус и текст из объекта ошибки RTK Query / fetch
   const status = error?.status;
   const errorText =
-    error?.data?.message ||
-    error?.error ||
-    (typeof error === "string" ? error : null);
+    error?.data?.message || error?.error || (typeof error === 'string' ? error : null);
 
   const containerClasses = fullScreen
-    ? "fixed inset-0 z-50 flex items-center justify-center bg-white/80 p-6 backdrop-blur-sm"
-    : "flex items-center justify-center p-6";
+    ? 'fixed inset-0 z-50 flex items-center justify-center bg-white/80 p-6 backdrop-blur-sm'
+    : 'flex items-center justify-center p-6';
 
   return (
-    <div
-      role="alert"
-      aria-live="assertive"
-      className={`${containerClasses} ${className}`}
-    >
+    <div role="alert" aria-live="assertive" className={`${containerClasses} ${className}`}>
       <div className="flex w-full max-w-md flex-col items-center rounded-lg border border-brand-error/30 bg-brand-error/10 p-8 text-center shadow-sm">
         {/* Иконка ошибки */}
         <div className="flex size-14 items-center justify-center rounded-full bg-brand-error/15">
@@ -53,9 +47,7 @@ export function ErrorMessage({
         </div>
 
         {/* Заголовок */}
-        <h3 className="mt-4 text-lg font-bold text-brand-purple-dark">
-          {title}
-        </h3>
+        <h3 className="mt-4 text-lg font-bold text-brand-purple-dark">{title}</h3>
 
         {/* Статус ошибки, если доступен */}
         {status ? (
