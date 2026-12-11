@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 function useModal(initialState = false) {
   const [isOpenModal, setIsOpenModal] = useState(initialState);

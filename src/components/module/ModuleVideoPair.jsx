@@ -6,11 +6,11 @@
  * для видео, поэтому компонент без пропсов. Связывание с API — задача шага 3.
  */
 
-import useModal from "../../hooks/useModal";
-import VideoModal from "../ui/VideoModal";
-import VideoButton from "../ui/VideoButton";
+import useModal from '../../hooks/useModal';
+import VideoModal from '../ui/VideoModal';
+import VideoButton from '../ui/VideoButton';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 export function ModuleVideoPair({ videoPrimaryUrl, videoSecondaryUrl, id }) {
   const {
@@ -24,11 +24,11 @@ export function ModuleVideoPair({ videoPrimaryUrl, videoSecondaryUrl, id }) {
 
   if (id && id !== checkedId) {
     setCheckedId(id);
-    const savedStatus = localStorage.getItem(id) === "true";
+    const savedStatus = localStorage.getItem(id) === 'true';
     setIsUnlocked(savedStatus);
   }
 
-  const [activeUrl, setActiveUrl] = useState("");
+  const [activeUrl, setActiveUrl] = useState('');
 
   const [track, setTrack] = useState(false);
 
@@ -59,18 +59,14 @@ export function ModuleVideoPair({ videoPrimaryUrl, videoSecondaryUrl, id }) {
     <div className="flex w-full flex-col gap-9">
       {/* Видео 1: Show up */}
       <div className="w-full rounded-xl bg-white p-8 shadow-xl lg:h-[242px] lg:w-[490px] lg:p-10">
-        <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">
-          Show up
-        </h3>
+        <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">Show up</h3>
         <VideoButton openVideoModal={handleOpenPrimary} />
       </div>
 
       {/* Видео 2: Evolve (Заблокировано) */}
       {!isUnlocked ? (
         <div className="w-full rounded-xl bg-white p-8 shadow-xl lg:h-[242px] lg:w-[490px] lg:p-10">
-          <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">
-            Evolve
-          </h3>
+          <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">Evolve</h3>
           <div className="flex items-center gap-6">
             <div className="size-14 rounded-full bg-brand-gray-light flex items-center justify-center text-brand-gray shrink-0">
               <svg viewBox="0 0 24 24" className="size-6 fill-current">
@@ -84,9 +80,7 @@ export function ModuleVideoPair({ videoPrimaryUrl, videoSecondaryUrl, id }) {
         </div>
       ) : (
         <div className="w-full rounded-xl bg-white p-8 shadow-xl lg:h-[242px] lg:w-[490px] lg:p-10">
-          <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">
-            Evolve
-          </h3>
+          <h3 className="text-3xl font-extrabold text-black mb-10 tracking-tight">Evolve</h3>
           <VideoButton openVideoModal={handleOpenSecondary} />
         </div>
       )}

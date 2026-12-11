@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
 /**
  * Нижняя навигация по модулям (ModuleBottomNav).
@@ -8,12 +8,7 @@ import { Link } from "react-router-dom";
  * только `number` текущего модуля — он выводится в центре. Кнопки без
  * обработчиков (чистая вёрстка).
  */
-export function ModuleBottomNav({
-  currentNumber,
-  index,
-  lastModuleIndex,
-  title,
-}) {
+export function ModuleBottomNav({ currentNumber, index, lastModuleIndex, title }) {
   const prevIndexModule = index === 1 ? lastModuleIndex : index - 1;
   const nextIndexModule = index === lastModuleIndex ? 1 : index + 1;
   return (
@@ -32,9 +27,7 @@ export function ModuleBottomNav({
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
-        <span className="text-brand-gray">
-          {String(prevIndexModule).padStart(2, "0")}
-        </span>
+        <span className="text-brand-gray">{String(prevIndexModule).padStart(2, '0')}</span>
         <span>Prev module</span>
       </Link>
 
@@ -50,9 +43,7 @@ export function ModuleBottomNav({
         className="flex-1 flex items-center justify-end gap-4 px-8 border-l border-brand-gray-light hover:bg-brand-gray-light/10 text-xs font-bold text-black"
       >
         <span>Next module</span>
-        <span className="text-brand-gray">
-          {String(nextIndexModule).padStart(2, "0")}
-        </span>
+        <span className="text-brand-gray">{String(nextIndexModule).padStart(2, '0')}</span>
         <svg
           viewBox="0 0 24 24"
           className="size-4 fill-none stroke-brand-gray-light stroke-[3]"
