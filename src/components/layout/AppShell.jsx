@@ -1,4 +1,4 @@
-import { SideNav } from "./SideNav";
+import { SideNav } from './SideNav';
 
 /**
  * Общий каркас страницы (AppShell) с левым сайдбаром.
@@ -14,21 +14,23 @@ import { SideNav } from "./SideNav";
  * - sidebar: объект данных для SideNav (label, number, onLogoClick, onNextClick).
  * - children: контент страницы.
  */
-export function AppShell({ variant = "fixed", sidebar, children }) {
-  const isFlex = variant === "flex";
+export function AppShell({ variant = 'fixed', sidebar, children }) {
+  const isFlex = variant === 'flex';
 
   const shellClasses = isFlex
-    ? "flex w-full min-h-screen lg:h-screen bg-brand-light font-sans overflow-hidden"
-    : "relative flex h-screen w-full flex-col overflow-hidden bg-white font-sans text-black";
+    ? 'flex w-full min-h-screen lg:h-screen bg-brand-light font-sans overflow-hidden'
+    : 'relative flex h-screen w-full flex-col overflow-hidden bg-white font-sans text-black';
 
   return (
     <div className={shellClasses}>
       <SideNav variant={variant} {...sidebar} />
 
       {isFlex ? (
-        <main className="flex-1 flex flex-col lg:flex-row">{children}</main>
+        <main className="flex min-h-0 flex-1 flex-col lg:flex-row">{children}</main>
       ) : (
-        <div className="flex flex-1 flex-col lg:pl-14">{children}</div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:snap-y lg:snap-mandatory lg:pl-14">
+          {children}
+        </div>
       )}
     </div>
   );

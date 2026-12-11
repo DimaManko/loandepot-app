@@ -1,10 +1,10 @@
-import { ExploreAllControl } from "./ExploreAllControl";
-import { useState } from "react";
-import { useGetModulesQuery } from "../../store/services/api";
+import { ExploreAllControl } from './ExploreAllControl';
+import { useState } from 'react';
+import { useGetModulesQuery } from '../../../store/services/api';
 
-import SlideCard from "./SlideCard";
-import Loader from "../ui/Loader";
-import ErrorMessage from "../ui/ErrorMessage";
+import SlideCard from './SlideCard';
+import Loader from '../../ui/Loader';
+import ErrorMessage from '../../ui/ErrorMessage';
 
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -55,14 +55,7 @@ export function HeroSlider() {
       >
         {modules.map((module, i) => {
           const isActive = i === currentSlide;
-          return (
-            <SlideCard
-              key={module.id}
-              module={module}
-              index={i}
-              isActive={isActive}
-            />
-          );
+          return <SlideCard key={module.id} module={module} index={i} isActive={isActive} />;
         })}
       </div>
     );
@@ -92,11 +85,7 @@ export function HeroSlider() {
                 stroke="currentColor"
                 strokeWidth="2.5"
               >
-                <path
-                  d="M15 18l-6-6 6-6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <button
@@ -112,20 +101,14 @@ export function HeroSlider() {
                 stroke="currentColor"
                 strokeWidth="2.5"
               >
-                <path
-                  d="M9 18l6-6-6-6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </div>
         </div>
 
         {/* Контейнер для карточек */}
-        <div className="flex flex-1 items-center overflow-hidden pr-6">
-          {element}
-        </div>
+        <div className="flex flex-1 items-center overflow-hidden pr-6">{element}</div>
 
         {/* Боковая плашка */}
         <ExploreAllControl />
