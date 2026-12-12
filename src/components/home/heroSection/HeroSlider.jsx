@@ -11,7 +11,7 @@ export function HeroSlider() {
 
   const { data: modules = [], isLoading, isError } = useGetModulesQuery();
 
-  const CARD_STEP = 304;
+  const CARD_STEP = 307 + 24;
 
   function nextSlide() {
     setCurrentSlide((prev) => {
