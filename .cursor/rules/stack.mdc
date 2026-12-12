@@ -1,0 +1,9 @@
+---
+description: Стек проекта, импорты и зависимости
+alwaysApply: true
+---
+
+- React 19, JavaScript (JSX). НЕ используй TypeScript, файлы `.ts`/`.tsx` и аннотации типов.
+- Vite 8, Tailwind CSS v4, Redux Toolkit + RTK Query, React Hook Form + Zod, React Router.
+- Все импорты из `src` только через алиас `@/`. Никаких относительных путей вида `../../`.
+- НЕ устанавливай новые пакеты и не меняй конфиги (`vite.config.js`, `package.json`, `.oxlintrc.json`), если об этом прямо не попросили.
