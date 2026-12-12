@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const _baseUrl = 'http://localhost:3000';
+const _baseUrl = '/api';
 
 export const api = createApi({
   reducerPath: 'api',

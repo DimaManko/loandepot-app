@@ -1,4 +1,4 @@
-import { SideNav } from './SideNav';
+import { SideNav } from '@/components/layout/SideNav';
 
 /**
  * Общий каркас страницы (AppShell) с левым сайдбаром.

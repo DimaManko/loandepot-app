@@ -1,6 +1,6 @@
-import { HeroHeader } from '../heroSection/HeroHeader';
-import { DifferenceContent } from './DifferenceContent';
-import { DifferenceMedia } from './DifferenceMedia';
+import { HeroHeader } from '@/components/home/heroSection/HeroHeader';
+import { DifferenceContent } from '@/components/home/TheDifferenceSection/DifferenceContent';
+import { DifferenceMedia } from '@/components/home/TheDifferenceSection/DifferenceMedia';
 
 export function DifferenceSection() {
   return (

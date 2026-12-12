@@ -1,4 +1,4 @@
-import officePhoto from '../../../assets/difference/office-photo.png';
+import officePhoto from '@/assets/difference/office-photo.png';
 
 export function DifferenceMedia() {
   return (

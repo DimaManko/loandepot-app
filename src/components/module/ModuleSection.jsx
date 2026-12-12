@@ -1,15 +1,15 @@
 import { useParams, Navigate } from 'react-router-dom';
 
-import { useGetModuleByIdQuery, useGetModulesQuery } from '../../store/services/api';
+import { useGetModuleByIdQuery, useGetModulesQuery } from '@/store/services/api';
 
-import Loader from '../ui/Loader';
-import ErrorMessage from '../ui/ErrorMessage';
+import Loader from '@/components/ui/Loader';
+import ErrorMessage from '@/components/ui/ErrorMessage';
 
-import { AppShell } from '../layout/AppShell';
-import { ModuleBadgeList } from './ModuleBadgeList';
-import { ModuleVideoPair } from './ModuleVideoPair';
-import { PdfDownloadButton } from './PdfDownloadButton';
-import { ModuleBottomNav } from './ModuleBottomNav';
+import { AppShell } from '@/components/layout/AppShell';
+import { ModuleBadgeList } from '@/components/module/ModuleBadgeList';
+import { ModuleVideoPair } from '@/components/module/ModuleVideoPair';
+import { PdfDownloadButton } from '@/components/module/PdfDownloadButton';
+import { ModuleBottomNav } from '@/components/module/ModuleBottomNav';
 
 export function ModuleSection() {
   const { modulesId } = useParams();

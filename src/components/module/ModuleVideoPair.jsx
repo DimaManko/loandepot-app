@@ -6,9 +6,9 @@
  * для видео, поэтому компонент без пропсов. Связывание с API — задача шага 3.
  */
 
-import useModal from '../../hooks/useModal';
-import VideoModal from '../ui/VideoModal';
-import VideoButton from '../ui/VideoButton';
+import useModal from '@/hooks/useModal';
+import VideoModal from '@/components/ui/VideoModal';
+import VideoButton from '@/components/ui/VideoButton';
 
 import { useState } from 'react';
 
