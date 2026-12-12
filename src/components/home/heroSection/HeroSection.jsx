@@ -1,13 +1,13 @@
-import { HeroHeader } from './HeroHeader';
-import { HeroContent } from './HeroContent';
-import { HeroSlider } from './HeroSlider';
-import Loader from '../../ui/Loader';
-import ErrorMessage from '../../ui/ErrorMessage';
-import VideoModal from '../../ui/VideoModal';
+import { HeroHeader } from '@/components/home/heroSection/HeroHeader';
+import { HeroContent } from '@/components/home/heroSection/HeroContent';
+import { HeroSlider } from '@/components/home/heroSection/HeroSlider';
+import Loader from '@/components/ui/Loader';
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import VideoModal from '@/components/ui/VideoModal';
 
-import useModal from '../../../hooks/useModal';
+import useModal from '@/hooks/useModal';
 
-import { useGetDataHeroSectionQuery } from '../../../store/services/api';
+import { useGetDataHeroSectionQuery } from '@/store/services/api';
 
 export function HeroSection() {
   const {

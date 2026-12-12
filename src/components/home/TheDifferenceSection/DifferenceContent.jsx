@@ -1,7 +1,7 @@
-import { DifferenceHeading } from './DifferenceHeading';
-import { DifferenceColumnHeader } from './DifferenceColumnHeader';
-import { DifferenceStepCard } from './DifferenceStepCard';
-import { DifferenceClickToShow } from './DifferenceClickToShow';
+import { DifferenceHeading } from '@/components/home/TheDifferenceSection/DifferenceHeading';
+import { DifferenceColumnHeader } from '@/components/home/TheDifferenceSection/DifferenceColumnHeader';
+import { DifferenceStepCard } from '@/components/home/TheDifferenceSection/DifferenceStepCard';
+import { DifferenceClickToShow } from '@/components/home/TheDifferenceSection/DifferenceClickToShow';
 
 export function DifferenceContent() {
   return (

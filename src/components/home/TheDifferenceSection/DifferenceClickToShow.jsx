@@ -1,4 +1,4 @@
-import plusIcon from '../../../assets/difference/plus-icon.svg';
+import plusIcon from '@/assets/difference/plus-icon.svg';
 
 export function DifferenceClickToShow() {
   return (

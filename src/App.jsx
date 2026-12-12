@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 
-import { HomePage } from './pages/HomePage.jsx';
-import { ModulesPage } from './pages/ModulesPage.jsx';
+import { HomePage } from '@/pages/HomePage.jsx';
+import { ModulesPage } from '@/pages/ModulesPage.jsx';
 
 export default function App() {
   return (

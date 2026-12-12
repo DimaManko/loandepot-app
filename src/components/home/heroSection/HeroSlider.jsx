@@ -1,10 +1,10 @@
-import { ExploreAllControl } from './ExploreAllControl';
+import { ExploreAllControl } from '@/components/home/heroSection/ExploreAllControl';
 import { useState } from 'react';
-import { useGetModulesQuery } from '../../../store/services/api';
+import { useGetModulesQuery } from '@/store/services/api';
 
-import SlideCard from './SlideCard';
-import Loader from '../../ui/Loader';
-import ErrorMessage from '../../ui/ErrorMessage';
+import SlideCard from '@/components/home/heroSection/SlideCard';
+import Loader from '@/components/ui/Loader';
+import ErrorMessage from '@/components/ui/ErrorMessage';
 
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
