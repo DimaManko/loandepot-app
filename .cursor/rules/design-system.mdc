@@ -1,0 +1,18 @@
+---
+description: Цвета бренда и правила стилей
+globs: src/**/*.jsx, src/**/*.css
+alwaysApply: false
+---
+
+- Источник правды — блок `@theme` в `src/index.css`. Если список ниже и `@theme` расходятся, верен `@theme`.
+- Используй ТОЛЬКО цвета бренда. НИКОГДА не используй стандартные цвета Tailwind с номерами и HEX напрямую:
+  - `brand-purple-dark` (#301A37)
+  - `brand-purple` (#6D53AF)
+  - `brand-green` (#9EC73D)
+  - `brand-green-alt` (#A9CA5B)
+  - `brand-gray` (#979797)
+  - `brand-gray-light` (#E2E2E2)
+  - `brand-light` (#FAFAFA)
+  - `brand-overlay` (#303030) — затемнение поверх фото, обычно `/50`
+  - `brand-error` (#C4453A) — только для ошибок
+  - `black` и `white` — только когда это явно нужно.
