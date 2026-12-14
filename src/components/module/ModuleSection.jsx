@@ -1,45 +1,17 @@
-import { useParams, Navigate } from 'react-router-dom';
-
-import { useGetModuleByIdQuery, useGetModulesQuery } from '@/store/services/api';
-
-import Loader from '@/components/ui/Loader';
-import ErrorMessage from '@/components/ui/ErrorMessage';
-
 import { AppShell } from '@/components/layout/AppShell';
 import { ModuleBadgeList } from '@/components/module/ModuleBadgeList';
 import { ModuleVideoPair } from '@/components/module/ModuleVideoPair';
 import { PdfDownloadButton } from '@/components/module/PdfDownloadButton';
 import { ModuleBottomNav } from '@/components/module/ModuleBottomNav';
+import { Loader } from '@/components/ui/Loader';
 
-export function ModuleSection() {
-  const { modulesId } = useParams();
-
-  const { data: modules = [] } = useGetModulesQuery();
-
-  const {
-    data = {},
-    isError,
-    isLoading,
-    refetch,
-    error,
-  } = useGetModuleByIdQuery(`module-${modulesId}`);
-
-  if (isLoading) {
-    return <Loader fullScreen={true} />;
-  }
-
-  if (isError && error?.status === 404) {
-    return <Navigate to={'/modules/1'} />;
-  }
-
-  if (isError) {
-    return <ErrorMessage onRetry={refetch} fullScreen={true} />;
-  }
-
-  if (!data || Object.keys(data).length === 0) {
-    return <ErrorMessage fullScreen={true} message={`Не удалось найти модуль ${modulesId}`} />;
-  }
-
+export function ModuleSection({
+  module,
+  modules,
+  isModulesLoading,
+  isModulesError,
+  onModulesRetry,
+}) {
   const {
     id,
     index,
@@ -53,7 +25,42 @@ export function ModuleSection() {
     pdfUrl,
     pdfName,
     pdfDescription,
-  } = data;
+  } = module;
+
+  let modulesNav = null;
+
+  if (isModulesLoading) {
+    modulesNav = (
+      <footer className="flex h-20 w-full shrink-0 items-center justify-center border-t border-brand-gray-light bg-white">
+        <Loader size="sm" label="Загрузка списка модулей" />
+      </footer>
+    );
+  } else if (isModulesError) {
+    modulesNav = (
+      <footer
+        role="alert"
+        className="flex min-h-20 w-full shrink-0 flex-wrap items-center justify-center gap-3 border-t border-brand-gray-light bg-white px-4 py-3"
+      >
+        <p className="text-sm font-medium text-brand-error">Не удалось загрузить список модулей.</p>
+        <button
+          type="button"
+          onClick={onModulesRetry}
+          className="w-fit rounded-[2px] bg-brand-purple px-8 py-3 text-[10px] font-bold tracking-[0.2em] text-white uppercase transition-all hover:bg-brand-purple-dark"
+        >
+          Повторить
+        </button>
+      </footer>
+    );
+  } else if (modules) {
+    modulesNav = (
+      <ModuleBottomNav
+        currentNumber={number}
+        index={index}
+        lastModuleIndex={modules.length}
+        title={title}
+      />
+    );
+  }
 
   return (
     <AppShell variant="flex" sidebar={{ label: `Module #${number}`, number }}>
@@ -70,7 +77,7 @@ export function ModuleSection() {
         <ModuleVideoPair
           videoPrimaryUrl={videoPrimaryUrl}
           videoSecondaryUrl={videoSecondaryUrl}
-          key={modulesId}
+          key={id}
           id={id}
         />
       </section>
@@ -134,12 +141,7 @@ export function ModuleSection() {
           <PdfDownloadButton pdfUrl={pdfUrl} pdfName={pdfName} pdfDescription={pdfDescription} />
         </div>
         {/* Нижний бар навигации (прибит к низу правой колонки) */}
-        <ModuleBottomNav
-          currentNumber={number}
-          index={index}
-          lastModuleIndex={modules.length}
-          title={title}
-        />
+        {modulesNav}
       </section>
     </AppShell>
   );
