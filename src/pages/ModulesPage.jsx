@@ -42,6 +42,7 @@ export function ModulesPage() {
       isModulesLoading={modulesQuery.isLoading}
       isModulesError={modulesQuery.isError}
       onModulesRetry={handleModulesRetry}
+      key={modulesId}
     />
   );
 }
