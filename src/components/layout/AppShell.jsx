@@ -28,9 +28,7 @@ export function AppShell({ variant = 'fixed', sidebar, children }) {
       {isFlex ? (
         <main className="flex min-h-0 flex-1 flex-col lg:flex-row">{children}</main>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:snap-y lg:snap-mandatory lg:pl-14">
-          {children}
-        </div>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:pl-14">{children}</div>
       )}
     </div>
   );
