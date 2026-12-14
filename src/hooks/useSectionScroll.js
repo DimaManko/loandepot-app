@@ -17,6 +17,7 @@ export const useSectionScroll = (containerRef) => {
       sectionsRef.current = sections;
       gsap.set(sections, { autoAlpha: 0 });
       gsap.set(sections[0], { autoAlpha: 1 });
+      const goTo = (index) => {};
     },
     { scope: containerRef },
   );
