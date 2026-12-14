@@ -36,7 +36,7 @@ export function SideNav({
         aria-label="На первую секцию"
         className="flex size-8 items-center justify-center"
       >
-        <img src={logo} alt="Название компании" width={140} height={40} />
+        <img src={logo} alt="" width={140} height={40} />
       </button>
 
       {/* Индикатор текущей секции — вертикальный текст */}

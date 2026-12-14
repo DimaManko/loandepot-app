@@ -11,15 +11,15 @@ export function ModulesPage() {
   const modulesQuery = useGetModulesQuery();
   const moduleQuery = useGetModuleByIdQuery(`module-${modulesId}`);
 
-  const isLoading = modulesQuery.isLoading || moduleQuery.isLoading;
-  const isError = modulesQuery.isError || moduleQuery.isError;
-
-  const handleRetry = () => {
-    modulesQuery.refetch();
+  const handleModuleRetry = () => {
     moduleQuery.refetch();
   };
 
-  if (isLoading) {
+  const handleModulesRetry = () => {
+    modulesQuery.refetch();
+  };
+
+  if (moduleQuery.isLoading) {
     return <Loader fullScreen />;
   }
 
@@ -27,13 +27,21 @@ export function ModulesPage() {
     return <Navigate to="/modules/1" replace />;
   }
 
-  if (isError) {
-    return <ErrorMessage onRetry={handleRetry} fullScreen />;
+  if (moduleQuery.isError) {
+    return <ErrorMessage onRetry={handleModuleRetry} fullScreen />;
   }
 
   if (!moduleQuery.data) {
     return <ErrorMessage message={`Не удалось найти модуль ${modulesId}`} fullScreen />;
   }
 
-  return <ModuleSection module={moduleQuery.data} modules={modulesQuery.data} />;
+  return (
+    <ModuleSection
+      module={moduleQuery.data}
+      modules={modulesQuery.data}
+      isModulesLoading={modulesQuery.isLoading}
+      isModulesError={modulesQuery.isError}
+      onModulesRetry={handleModulesRetry}
+    />
+  );
 }

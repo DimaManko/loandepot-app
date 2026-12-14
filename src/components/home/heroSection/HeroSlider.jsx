@@ -9,7 +9,7 @@ import ErrorMessage from '@/components/ui/ErrorMessage';
 export function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const { data: modules = [], isLoading, isError } = useGetModulesQuery();
+  const { data: modules = [], isLoading, isError, refetch } = useGetModulesQuery();
 
   const CARD_STEP = 307 + 24;
 
@@ -43,7 +43,7 @@ export function HeroSlider() {
     if (isError) {
       return (
         <div className="flex h-[307px] w-full max-w-[1251px] items-center justify-center  shadow-2xl">
-          <ErrorMessage />
+          <ErrorMessage onRetry={refetch} />
         </div>
       );
     }
