@@ -1,45 +1,10 @@
-import { useParams, Navigate } from 'react-router-dom';
-
-import { useGetModuleByIdQuery, useGetModulesQuery } from '@/store/services/api';
-
-import Loader from '@/components/ui/Loader';
-import ErrorMessage from '@/components/ui/ErrorMessage';
-
 import { AppShell } from '@/components/layout/AppShell';
 import { ModuleBadgeList } from '@/components/module/ModuleBadgeList';
 import { ModuleVideoPair } from '@/components/module/ModuleVideoPair';
 import { PdfDownloadButton } from '@/components/module/PdfDownloadButton';
 import { ModuleBottomNav } from '@/components/module/ModuleBottomNav';
 
-export function ModuleSection() {
-  const { modulesId } = useParams();
-
-  const { data: modules = [] } = useGetModulesQuery();
-
-  const {
-    data = {},
-    isError,
-    isLoading,
-    refetch,
-    error,
-  } = useGetModuleByIdQuery(`module-${modulesId}`);
-
-  if (isLoading) {
-    return <Loader fullScreen={true} />;
-  }
-
-  if (isError && error?.status === 404) {
-    return <Navigate to={'/modules/1'} />;
-  }
-
-  if (isError) {
-    return <ErrorMessage onRetry={refetch} fullScreen={true} />;
-  }
-
-  if (!data || Object.keys(data).length === 0) {
-    return <ErrorMessage fullScreen={true} message={`Не удалось найти модуль ${modulesId}`} />;
-  }
-
+export function ModuleSection({ module, modules }) {
   const {
     id,
     index,
@@ -53,7 +18,7 @@ export function ModuleSection() {
     pdfUrl,
     pdfName,
     pdfDescription,
-  } = data;
+  } = module;
 
   return (
     <AppShell variant="flex" sidebar={{ label: `Module #${number}`, number }}>
@@ -70,7 +35,7 @@ export function ModuleSection() {
         <ModuleVideoPair
           videoPrimaryUrl={videoPrimaryUrl}
           videoSecondaryUrl={videoSecondaryUrl}
-          key={modulesId}
+          key={id}
           id={id}
         />
       </section>

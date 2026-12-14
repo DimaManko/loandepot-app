@@ -12,6 +12,8 @@
  * - onLogoClick: клик по логотипу → первая секция (подключает разработчик, шаг 3).
  * - onNextClick: клик по стрелке → следующая страница (подключает разработчик, шаг 3).
  */
+import logo from '@/assets/logo/logo.svg';
+
 export function SideNav({
   variant = 'fixed',
   label = 'Show Up: Evolve',
@@ -34,9 +36,7 @@ export function SideNav({
         aria-label="На первую секцию"
         className="flex size-8 items-center justify-center"
       >
-        <svg viewBox="0 0 32 32" className="size-6 text-brand-green" fill="currentColor">
-          <path d="M22.6 11.3c0-3.1-2.5-5.6-5.6-5.6H8.5v20.6h8.5c3.1 0 5.6-2.5 5.6-5.6v-9.4zM14.1 20.7h-1.4v-9.4h1.4v9.4z" />
-        </svg>
+        <img src={logo} alt="Название компании" width={140} height={40} />
       </button>
 
       {/* Индикатор текущей секции — вертикальный текст */}

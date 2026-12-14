@@ -1,10 +1,22 @@
 {
   "heroSection": {
+    "id": "hero",
+    "nav": {
+      "label": "Show Up. Evolve",
+      "number": "01"
+    },
     "content": {
       "title": "Show Up: Evolve",
       "subtitle": "A retail LO's guide to combating digital disruption",
       "ctaText": "Get free access",
-      "ctaLink": "#get-access",
+      "ctaLink": "#get-access"
+    },
+    "media": {
+      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80",
+      "imageAlt": "Loan officers working together"
+    },
+    "video": {
+      "playLabel": "Why",
       "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
     },
     "exploreControl": {
@@ -14,6 +26,7 @@
     }
   },
   "differenceSection": {
+    "id": "difference",
     "nav": {
       "label": "Show Up. Evolve",
       "number": "02"
@@ -89,6 +102,7 @@
     ]
   },
   "exploreSection": {
+    "id": "explore",
     "nav": {
       "label": "Explore the modules",
       "number": "03"
@@ -108,6 +122,7 @@
     }
   },
   "joinSection": {
+    "id": "join",
     "nav": {
       "label": "Join the Evolution",
       "number": "04"
@@ -162,6 +177,7 @@
     ]
   },
   "howAreYouSection": {
+    "id": "how-are-you",
     "nav": {
       "label": "Reviews",
       "number": "05"
@@ -230,6 +246,7 @@
     ]
   },
   "scheduleSection": {
+    "id": "schedule",
     "nav": {
       "label": "Contact",
       "number": "06"

@@ -7,20 +7,12 @@ import VideoModal from '@/components/ui/VideoModal';
 
 import useModal from '@/hooks/useModal';
 
-import { useGetDataHeroSectionQuery } from '@/store/services/api';
-
-export function HeroSection() {
+export function HeroSection({ content, video, isLoading, isError }) {
   const {
     isOpenModal: isVideoOpen,
     closeModal: closeVideo,
     openModal: openVideo,
   } = useModal(false);
-
-  const {
-    data: { content, exploreControl } = {},
-    isLoading,
-    isError,
-  } = useGetDataHeroSectionQuery();
 
   if (isLoading) {
     return <Loader />;
@@ -37,11 +29,7 @@ export function HeroSection() {
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
         <HeroContent {...content} onOpenVideoModal={openVideo} />
         <HeroSlider />
-        <VideoModal
-          onCloseVideoModal={closeVideo}
-          isOpen={isVideoOpen}
-          videoUrl={content.videoUrl}
-        />
+        <VideoModal onCloseVideoModal={closeVideo} isOpen={isVideoOpen} videoUrl={video.videoUrl} />
       </div>
     </section>
   );
