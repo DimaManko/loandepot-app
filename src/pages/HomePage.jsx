@@ -7,8 +7,7 @@ import { useSectionScroll } from '@/hooks/useSectionScroll';
 
 export function HomePage() {
   const containerRef = useRef(null);
-  // const { activeIndex, goTo } =
-  useSectionScroll(containerRef, 2);
+  const { activeIndex, goTo } = useSectionScroll(containerRef, 2);
   const { data: { content, video, nav } = {}, isLoading, isError } = useGetDataHeroSectionQuery();
 
   return (
