@@ -79,11 +79,39 @@ export const useSectionScroll = (containerRef) => {
 
       const mm = gsap.matchMedia();
 
+      const handleKeyDown = (event) => {
+        if (
+          event.defaultPrevented ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          shouldIgnoreEvent(event)
+        ) {
+          return;
+        }
+
+        switch (event.key) {
+          case 'PageUp':
+          case 'ArrowUp':
+            event.preventDefault();
+            goTo(activeIndexRef.current - 1);
+            break;
+          case 'ArrowDown':
+          case 'PageDown':
+            event.preventDefault();
+            goTo(activeIndexRef.current + 1);
+            break;
+        }
+      };
+
       mm.add(DESKTOP_QUERY, () => {
         isDesktopRef.current = true;
         sectionsRef.current = sections;
         gsap.set(sections, { autoAlpha: 0 });
         gsap.set(sections[activeIndexRef.current], { autoAlpha: 1 });
+
+        window.addEventListener('keydown', handleKeyDown);
 
         Observer.create({
           type: 'wheel,touch,pointer',
@@ -103,6 +131,7 @@ export const useSectionScroll = (containerRef) => {
         });
 
         return () => {
+          window.removeEventListener('keydown', handleKeyDown);
           isDesktopRef.current = false;
           isAnimating.current = false;
           gsap.killTweensOf(sections);
