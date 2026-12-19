@@ -5,11 +5,11 @@ import { Observer } from 'gsap/Observer';
 
 gsap.registerPlugin(useGSAP, Observer);
 
-const DESKTOP_QUERY = '(min-width: 1024px)';
+const DESKTOP_QUERY = '(min-width: 64rem)';
 const SCROLL_TO_SECTION_DURATION = 0.9;
 const FORM_FIELD_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
-const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"], [data-scroll-ignore]';
-const IGNORE_SELECTOR = `${FORM_FIELD_SELECTOR}, ${MODAL_SELECTOR}`;
+const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"]';
+const IGNORE_SELECTOR = `${FORM_FIELD_SELECTOR}, ${MODAL_SELECTOR}, [data-scroll-ignore]`;
 
 const shouldIgnoreEvent = (event) => {
   if (event?.ctrlKey || event?.metaKey) {
@@ -32,6 +32,7 @@ export const useSectionScroll = (containerRef) => {
   const isAnimating = useRef(false);
   const sectionsRef = useRef([]);
   const isDesktopRef = useRef(false);
+  const activeTimelineRef = useRef(null);
 
   const { contextSafe } = useGSAP({ scope: containerRef });
 
@@ -39,7 +40,6 @@ export const useSectionScroll = (containerRef) => {
   const goTo = contextSafe((index) => {
     const sections = sectionsRef.current;
     if (index < 0 || index >= sections.length) return;
-    if (index === activeIndexRef.current) return;
 
     if (!isDesktopRef.current) {
       sections[index]?.scrollIntoView({ behavior: 'smooth' });
@@ -47,6 +47,8 @@ export const useSectionScroll = (containerRef) => {
       setActiveIndex(index);
       return;
     }
+
+    if (index === activeIndexRef.current) return;
 
     if (isAnimating.current) return;
 
@@ -56,12 +58,15 @@ export const useSectionScroll = (containerRef) => {
 
     isAnimating.current = true;
 
-    gsap
+    activeTimelineRef.current = gsap
       .timeline({
         defaults: { duration: SCROLL_TO_SECTION_DURATION, ease: 'power2.inOut' },
         onComplete: () => {
-          gsap.set(currentSection, { autoAlpha: 0 });
+          if (isDesktopRef.current) {
+            gsap.set(currentSection, { autoAlpha: 0 });
+          }
           isAnimating.current = false;
+          activeTimelineRef.current = null;
         },
       })
       .set(next, { autoAlpha: 1, yPercent: 100 * direction })
@@ -134,6 +139,8 @@ export const useSectionScroll = (containerRef) => {
           window.removeEventListener('keydown', handleKeyDown);
           isDesktopRef.current = false;
           isAnimating.current = false;
+          activeTimelineRef.current?.kill();
+          activeTimelineRef.current = null;
           gsap.killTweensOf(sections);
           gsap.set(sections, { clearProps: 'all' });
         };
