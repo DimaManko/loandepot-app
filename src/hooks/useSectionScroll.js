@@ -5,21 +5,51 @@ import { Observer } from 'gsap/Observer';
 
 gsap.registerPlugin(useGSAP, Observer);
 
+const DESKTOP_QUERY = '(min-width: 1024px)';
+const SCROLL_TO_SECTION_DURATION = 0.9;
+const FORM_FIELD_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
+const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"], [data-scroll-ignore]';
+const IGNORE_SELECTOR = `${FORM_FIELD_SELECTOR}, ${MODAL_SELECTOR}`;
+
+const shouldIgnoreEvent = (event) => {
+  if (event?.ctrlKey || event?.metaKey) {
+    return true;
+  }
+
+  const target = event?.target;
+  const targetElement = target instanceof Element ? target : target?.parentElement;
+
+  if (targetElement?.closest(IGNORE_SELECTOR)) {
+    return true;
+  }
+
+  return Boolean(document.querySelector(MODAL_SELECTOR));
+};
+
 export const useSectionScroll = (containerRef) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
   const isAnimating = useRef(false);
   const sectionsRef = useRef([]);
+  const isDesktopRef = useRef(false);
 
   const { contextSafe } = useGSAP({ scope: containerRef });
 
   // oxlint-disable-next-line react/refs
   const goTo = contextSafe((index) => {
-    if (isAnimating.current) return;
-    if (index < 0 || index >= sectionsRef.current.length) return;
+    const sections = sectionsRef.current;
+    if (index < 0 || index >= sections.length) return;
     if (index === activeIndexRef.current) return;
 
-    const sections = sectionsRef.current;
+    if (!isDesktopRef.current) {
+      sections[index]?.scrollIntoView({ behavior: 'smooth' });
+      activeIndexRef.current = index;
+      setActiveIndex(index);
+      return;
+    }
+
+    if (isAnimating.current) return;
+
     const currentSection = sections[activeIndexRef.current];
     const next = sections[index];
     const direction = index > activeIndexRef.current ? 1 : -1;
@@ -28,7 +58,7 @@ export const useSectionScroll = (containerRef) => {
 
     gsap
       .timeline({
-        defaults: { duration: 0.9, ease: 'power2.inOut' },
+        defaults: { duration: SCROLL_TO_SECTION_DURATION, ease: 'power2.inOut' },
         onComplete: () => {
           gsap.set(currentSection, { autoAlpha: 0 });
           isAnimating.current = false;
@@ -46,17 +76,41 @@ export const useSectionScroll = (containerRef) => {
     () => {
       const sections = gsap.utils.toArray('[data-scroll-section]', containerRef.current);
       sectionsRef.current = sections;
-      gsap.set(sections, { autoAlpha: 0 });
-      gsap.set(sections[0], { autoAlpha: 1 });
 
-      Observer.create({
-        type: 'wheel,touch,pointer',
-        wheelSpeed: -1,
-        onDown: () => goTo(activeIndexRef.current - 1),
-        onUp: () => goTo(activeIndexRef.current + 1),
-        tolerance: 10,
-        preventDefault: true,
+      const mm = gsap.matchMedia();
+
+      mm.add(DESKTOP_QUERY, () => {
+        isDesktopRef.current = true;
+        sectionsRef.current = sections;
+        gsap.set(sections, { autoAlpha: 0 });
+        gsap.set(sections[activeIndexRef.current], { autoAlpha: 1 });
+
+        Observer.create({
+          type: 'wheel,touch,pointer',
+          wheelSpeed: -1,
+          ignore: IGNORE_SELECTOR,
+          ignoreCheck: shouldIgnoreEvent,
+          onDown: (self) => {
+            if (shouldIgnoreEvent(self.event)) return;
+            goTo(activeIndexRef.current - 1);
+          },
+          onUp: (self) => {
+            if (shouldIgnoreEvent(self.event)) return;
+            goTo(activeIndexRef.current + 1);
+          },
+          tolerance: 10,
+          preventDefault: true,
+        });
+
+        return () => {
+          isDesktopRef.current = false;
+          isAnimating.current = false;
+          gsap.killTweensOf(sections);
+          gsap.set(sections, { clearProps: 'all' });
+        };
       });
+
+      return () => mm.revert();
     },
     { scope: containerRef },
   );

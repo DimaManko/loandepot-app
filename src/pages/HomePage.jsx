@@ -12,11 +12,11 @@ export function HomePage() {
 
   return (
     <AppShell variant="fixed" sidebar={nav}>
-      <div ref={containerRef} className="relative h-full overflow-hidden">
-        <div data-scroll-section className="absolute inset-0">
+      <div ref={containerRef} className="relative lg:h-full lg:overflow-hidden">
+        <div data-scroll-section className="lg:absolute lg:inset-0">
           <HeroSection content={content} video={video} isLoading={isLoading} isError={isError} />
         </div>
-        <div data-scroll-section className="absolute inset-0">
+        <div data-scroll-section className="lg:absolute lg:inset-0">
           <DifferenceSection />
         </div>
       </div>
