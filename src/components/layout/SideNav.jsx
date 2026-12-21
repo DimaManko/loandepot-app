@@ -34,7 +34,7 @@ export function SideNav({
         type="button"
         onClick={onLogoClick}
         aria-label="На первую секцию"
-        className="flex size-8 items-center justify-center"
+        className="flex size-8 items-center justify-center cursor-pointer"
       >
         <img src={logo} alt="" width={140} height={40} />
       </button>

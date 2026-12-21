@@ -14,7 +14,7 @@ import { SideNav } from '@/components/layout/SideNav';
  * - sidebar: объект данных для SideNav (label, number, onLogoClick, onNextClick).
  * - children: контент страницы.
  */
-export function AppShell({ variant = 'fixed', sidebar, children }) {
+export function AppShell({ variant = 'fixed', sidebar, children, onLogoClick, onNextClick }) {
   const isFlex = variant === 'flex';
 
   const shellClasses = isFlex
@@ -23,7 +23,7 @@ export function AppShell({ variant = 'fixed', sidebar, children }) {
 
   return (
     <div className={shellClasses}>
-      <SideNav variant={variant} {...sidebar} />
+      <SideNav variant={variant} onLogoClick={onLogoClick} onNextClick={onNextClick} {...sidebar} />
 
       {isFlex ? (
         <main className="flex min-h-0 flex-1 flex-col lg:flex-row">{children}</main>
