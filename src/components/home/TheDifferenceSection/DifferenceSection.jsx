@@ -4,7 +4,7 @@ import { DifferenceMedia } from '@/components/home/TheDifferenceSection/Differen
 
 export function DifferenceSection() {
   return (
-    <section className="relative flex h-screen min-h-screen w-full shrink-0 overflow-hidden lg:snap-start">
+    <section className="relative flex h-screen min-h-screen w-full shrink-0 overflow-hidden">
       <div className="flex min-w-0 flex-1 flex-col">
         <HeroHeader />
         <DifferenceMedia />

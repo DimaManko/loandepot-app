@@ -23,7 +23,7 @@ export function HeroSection({ content, video, isLoading, isError }) {
   }
 
   return (
-    <section className="flex h-screen min-h-screen w-full shrink-0 flex-col overflow-hidden lg:snap-start">
+    <section className="flex h-screen min-h-screen w-full shrink-0 flex-col overflow-hidden">
       <HeroHeader />
 
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
