@@ -57,7 +57,7 @@ export function VideoModal({
     <dialog
       ref={dialogRef}
       aria-label="Video"
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-4 text-white open:flex backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-4 text-white open:flex open:visible backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       onClose={onCloseVideoModal}
       onClick={handleDialogClick}
     >
