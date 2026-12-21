@@ -40,7 +40,7 @@ useGSAP(() => {
 
 - ✅ Pass a **scope** (ref or element) so selectors like `.box` are scoped to that root.
 - ✅ Cleanup (reverting animations and ScrollTriggers) runs automatically on unmount.
-- ✅ Use **contextSafe** from the hook's return value to wrap callbacks (e.g. onComplete) so they no-op after unmount and avoid React warnings.
+- ✅ Use **contextSafe** from the hook's return value to wrap callbacks so GSAP objects they create are bound to the GSAP Context for cleanup. Event listeners and timers still need to be removed manually.
 
 ## Refs for Targets
 

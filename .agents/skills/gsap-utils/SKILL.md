@@ -14,7 +14,7 @@ Apply when writing or reviewing code that uses **gsap.utils** for math, array/co
 
 ## Overview
 
-**gsap.utils** provides pure helpers; no need to register. Use in tween vars (e.g. function-based values), in ScrollTrigger or Observer callbacks, or in any JS that drives GSAP. All are on **gsap.utils** (e.g. `gsap.utils.clamp()`).
+**gsap.utils** provides helpers (most are pure; `shuffle` mutates the array in place); no need to register. Use in tween vars (e.g. function-based values), in ScrollTrigger or Observer callbacks, or in any JS that drives GSAP. All are on **gsap.utils** (e.g. `gsap.utils.clamp()`).
 
 **Omitting the value: function form.** Many utils accept the value to transform as the **last** argument. If you omit that argument, the util returns a **function** that accepts the value later. Use the function form when you need to clamp, map, normalize, or snap many values with the same config (e.g. in a mousemove handler or tween callback). **Exception: random()** — pass **true** as the last argument to get a reusable function (do not omit the value); see [random()](https://gsap.com/docs/v3/GSAP/UtilityMethods/random()).
 
@@ -129,10 +129,11 @@ gsap.to(".x", { x: 200, snap: { x: 20 } });
 
 ### shuffle(array)
 
-Returns a new array with the same elements in random order. Use for randomizing order (e.g. stagger from "random" with a copy).
+Shuffles the array in place and returns the same array. To keep the original, pass a copy such as `[...items]`. Use for randomizing order (e.g. stagger from "random").
 
 ```javascript
-gsap.utils.shuffle([1, 2, 3, 4]); // e.g. [3, 1, 4, 2]
+const items = [1, 2, 3, 4];
+gsap.utils.shuffle([...items]); // e.g. [3, 1, 4, 2]; items is unchanged
 ```
 
 ### distribute(config)
@@ -191,13 +192,16 @@ gsap.utils.getUnit("50%");     // "%"
 gsap.utils.getUnit(42);        // "" (unitless)
 ```
 
-### unitize(value, unit)
+### unitize(fn, unit?)
 
-Appends a unit to a number, or returns the value as-is if it already has a unit. Use when building CSS values or tween end values.
+Wraps a function so the result gets a unit. Returns a wrapper that you call with a value. If `unit` is omitted, the original unit from the input is reused. Use when building CSS values or tween end values.
 
 ```javascript
-gsap.utils.unitize(100, "px");  // "100px"
-gsap.utils.unitize("2rem", "px"); // "2rem" (unchanged)
+const clampPx = gsap.utils.unitize(gsap.utils.clamp(0, 100), "px");
+clampPx(132); // "100px"
+
+const wrapUnit = gsap.utils.unitize(gsap.utils.wrap(0, 100));
+wrapUnit("150px"); // "50px"
 ```
 
 ### splitColor(color, returnHSL?)

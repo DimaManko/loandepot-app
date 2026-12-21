@@ -25,12 +25,12 @@ By default, tweens are **appended** one after another. Use the **position parame
 
 ## Position Parameter
 
-Third argument (or position property in vars) controls placement:
+Position is passed as the third argument to `to`/`from` and as the fourth argument to `fromTo`:
 
 - **Absolute**: `1` — start at 1 second.
 - **Relative (default)**: `"+=0.5"` — 0.5s after end; `"-=0.2"` — 0.2s before end.
 - **Label**: `"labelName"` — at that label; `"labelName+=0.3"` — 0.3s after label.
-- **Placement**: `"<"` — start when recently-added animation starts; `">"` — start when recently-added animation ends (default); `"<0.2"` — 0.2s after recently-added animation start.
+- **Placement**: `"<"` — start when recently-added animation starts; `">"` — start when recently-added animation ends; `"<0.2"` — 0.2s after recently-added animation start. Without a position, the tween is inserted at the end of the entire timeline; `">"` inserts at the end of the last added animation.
 
 Examples:
 

@@ -53,8 +53,7 @@ gsap.to(scrollContainer, { duration: 1, scrollTo: { x: "max" } });
 
 | Option | Description |
 |--------|-------------|
-| `x`, `y` | Target scroll position (number), or `"max"` for maximum |
-| `element` | Selector or element to scroll to (for scroll-into-view) |
+| `x`, `y` | Target scroll position (number), `"max"` for maximum, or a selector/element to scroll into view (e.g. `scrollTo: { y: "#section" }`) |
 | `offsetX`, `offsetY` | Offset in pixels from the target position |
 
 ### ScrollSmoother
@@ -91,8 +90,8 @@ Flip.from(state, { duration: 0.5, ease: "power2.inOut" });
 | Option | Description |
 |--------|-------------|
 | `absolute` | Use `position: absolute` during the flip (default: `false`) |
-| `nested` | When true, only the first level of children is measured (better for nested transforms) |
-| `scale` | When true, scale elements to fit (avoids stretch); default `true` |
+| `nested` | When `true`, Flip still processes nested child targets and accounts for parent transforms so offsets do not compound |
+| `scale` | When true, scale elements instead of changing width/height; default `false`. Set `scale: true` explicitly when scaling is needed |
 | `simple` | When true, only position/scale are animated (faster, less accurate) |
 | `duration`, `ease` | Standard tween options |
 
@@ -120,7 +119,7 @@ Draggable.create(".knob", { type: "rotation" });
 | `inertia` | `true` to enable throw/momentum (requires InertiaPlugin) |
 | `edgeResistance` | 0–1; resistance when dragging past bounds |
 | `cursor` | CSS cursor during drag |
-| `onDragStart`, `onDrag`, `onDragEnd` | Callbacks; receive event and target |
+| `onDragStart`, `onDrag`, `onDragEnd` | Callbacks; receive only `event` (no second `target` argument). Access the DOM element via `this.target` in a regular function |
 | `onThrowUpdate`, `onThrowComplete` | Callbacks when inertia is active |
 
 ### Inertia (InertiaPlugin)
@@ -328,10 +327,10 @@ gsap.to(".dot", {
 Visual editor for MotionPath (alignment, offset). Use during development to tune path alignment.
 
 ```javascript
-gsap.registerPlugin(MotionPathPlugin, MotionPathHelperPlugin);
+gsap.registerPlugin(MotionPathPlugin, MotionPathHelper);
 
-const helper = MotionPathHelper.create(".dot", "#path", { end: 0.5 });
-// adjust in UI, then use helper.path or helper.getProgress() in your animation
+const helper = MotionPathHelper.create(".dot", { path: "#path", end: 0.5 });
+// adjust in UI, then use helper.getString() in your animation
 ```
 
 ## Easing
@@ -387,7 +386,7 @@ gsap.registerPlugin(PhysicsPropsPlugin);
 gsap.to(".obj", {
   duration: 2,
   physicsProps: {
-    x: { velocity: 100, end: 300 },
+    x: { velocity: 100, acceleration: 200, friction: 0.1 },
     y: { velocity: -50, acceleration: 200 }
   }
 });

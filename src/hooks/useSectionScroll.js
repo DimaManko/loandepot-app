@@ -8,7 +8,7 @@ gsap.registerPlugin(useGSAP, Observer);
 const DESKTOP_QUERY = '(min-width: 64rem)';
 const SCROLL_TO_SECTION_DURATION = 0.9;
 const FORM_FIELD_SELECTOR = 'input, textarea, select, [contenteditable="true"]';
-const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"]';
+const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"], dialog[open]';
 const IGNORE_SELECTOR = `${FORM_FIELD_SELECTOR}, ${MODAL_SELECTOR}, [data-scroll-ignore]`;
 
 const shouldIgnoreEvent = (event) => {
