@@ -1,20 +1,18 @@
-import { SideNav } from '@/components/layout/SideNav';
-
 /**
  * Общий каркас страницы (AppShell) с левым сайдбаром.
  *
- * Используется на всех страницах (Hero, модули). Содержит переиспользуемый
- * SideNav и оборачивает контент страницы (children).
+ * Используется на всех страницах (Hero, модули). Оборачивает готовый
+ * сайдбар (sidebar) и контент страницы (children).
  *
  * Пропсы:
  * - variant: "fixed" | "flex" — модель вёрстки:
  *     "fixed" — сайдбар фиксированный, контент сдвинут (lg:pl-14), страница
  *               занимает 100% высоты экрана (Hero);
  *     "flex" — сайдбар в потоке (flex-элемент), контент рядом (модули).
- * - sidebar: объект данных для SideNav (label, number, onLogoClick, onNextClick).
+ * - sidebar: готовый JSX сайдбара (например, <SideNav ... />).
  * - children: контент страницы.
  */
-export function AppShell({ variant = 'fixed', sidebar, children, onLogoClick, onNextClick }) {
+export function AppShell({ variant = 'fixed', sidebar, children }) {
   const isFlex = variant === 'flex';
 
   const shellClasses = isFlex
@@ -23,7 +21,7 @@ export function AppShell({ variant = 'fixed', sidebar, children, onLogoClick, on
 
   return (
     <div className={shellClasses}>
-      <SideNav variant={variant} onLogoClick={onLogoClick} onNextClick={onNextClick} {...sidebar} />
+      {sidebar}
 
       {isFlex ? (
         <main className="flex min-h-0 flex-1 flex-col lg:flex-row">{children}</main>

@@ -1,13 +1,5 @@
 import { Link } from 'react-router-dom';
 
-/**
- * Нижняя навигация по модулям (ModuleBottomNav).
- *
- * По карте architecture.md: `items`, `activeId`, `onSelect`. Пока номера
- * соседних модулей (prev/next) и подписи захардкожены. Из RTK Query доступен
- * только `number` текущего модуля — он выводится в центре. Кнопки без
- * обработчиков (чистая вёрстка).
- */
 export function ModuleBottomNav({ currentNumber, index, lastModuleIndex, title }) {
   const prevIndexModule = index === 1 ? lastModuleIndex : index - 1;
   const nextIndexModule = index === lastModuleIndex ? 1 : index + 1;

@@ -1,26 +1,22 @@
 /**
  * Переиспользуемый левый навигационный сайдбар (SideNav).
  *
- * Используется на всех страницах (Hero, модули) через layout/AppShell.
+ * Тупой UI-компонент: только разметка и пропсы, без роутинга и данных страниц.
  *
  * Пропсы:
- * - variant: "fixed" | "flex" — позиционирование (см. AppShell):
+ * - variant: "fixed" | "flex" — позиционирование:
  *     "fixed" — фиксированный сайдбар (скрыт на мобильных, контент с lg:pl-14);
  *     "flex" — сайдбар в потоке (flex-элемент рядом с контентом).
- * - label: вертикальный текст (по умолчанию "Show Up: Evolve").
- * - number: номер текущей секции/модуля (по умолчанию "01").
- * - onLogoClick: клик по логотипу → первая секция (подключает разработчик, шаг 3).
- * - onNextClick: клик по стрелке → следующая страница (подключает разработчик, шаг 3).
+ * - label: вертикальный текст.
+ * - number: номер текущей секции/модуля.
+ * - onLogoClick: клик по логотипу.
+ * - onNextClick: клик по стрелке.
  */
+
+import { Link } from 'react-router-dom';
 import logo from '@/assets/logo/logo.svg';
 
-export function SideNav({
-  variant = 'fixed',
-  label = 'Show Up: Evolve',
-  number = '01',
-  onLogoClick,
-  onNextClick,
-}) {
+export function SideNav({ variant, label, number, onLogoClick, onNextClick }) {
   const isFlex = variant === 'flex';
 
   const asideClasses = isFlex
@@ -30,14 +26,14 @@ export function SideNav({
   return (
     <aside className={asideClasses}>
       {/* Логотип — клик ведёт на первую секцию */}
-      <button
-        type="button"
+      <Link
+        to="/"
         onClick={onLogoClick}
-        aria-label="На первую секцию"
         className="flex size-8 items-center justify-center cursor-pointer"
+        aria-label="На первую секцию"
       >
         <img src={logo} alt="" width={140} height={40} />
-      </button>
+      </Link>
 
       {/* Индикатор текущей секции — вертикальный текст */}
       <div className="mt-auto flex flex-col items-center gap-6">
