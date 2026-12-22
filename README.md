@@ -10,7 +10,7 @@
 
 **Главная (`/`)**
 
-- Шапка и блок «Show Up: Evolve». Текст и ссылка на видео приходят с `GET /api/heroSection`.
+- Шапка и блок «Show Up: Evolve». Текст и ссылка на видео приходят с `GET /api/homePage`. Данные Hero находятся в поле `heroSection` объекта `homePage`.
 - Кнопка play открывает модалку с видео (`react-player`). Закрытие — крестик или Escape.
 - Нижний слайдер берёт модули с `GET /api/modules`. У активной карточки видны заголовок, описание и стрелка. Клик по карточке ведёт на `/modules/:index`.
 - Следом на том же экране (десктоп: секции на всю высоту, прокрутка со snap) стоит секция The Difference. Это вёрстка: карточки «Click to show» ещё не раскрываются и не переключают блок в видео.
@@ -51,9 +51,9 @@ npm run dev
 
 - [http://localhost:3000/modules](http://localhost:3000/modules) — все модули
 - [http://localhost:3000/modules/module-1](http://localhost:3000/modules/module-1) — один модуль (`id` в базе — `module-1` … `module-8`)
-- [http://localhost:3000/heroSection](http://localhost:3000/heroSection) — тексты и видео героя
+- [http://localhost:3000/homePage](http://localhost:3000/homePage) — данные главной страницы; тексты и видео героя находятся в поле `heroSection`
 
-Через приложение те же данные: [http://localhost:5173/api/modules](http://localhost:5173/api/modules), [http://localhost:5173/api/modules/module-1](http://localhost:5173/api/modules/module-1), [http://localhost:5173/api/heroSection](http://localhost:5173/api/heroSection).
+Через приложение те же данные: [http://localhost:5173/api/modules](http://localhost:5173/api/modules), [http://localhost:5173/api/modules/module-1](http://localhost:5173/api/modules/module-1), [http://localhost:5173/api/homePage](http://localhost:5173/api/homePage). Данные Hero находятся в поле `heroSection` объекта `homePage`.
 
 Чтобы поменять тексты, теги, ссылки на видео или PDF, правьте `db.json` при запущенном `npm run dev`. Сервер подхватит файл сам. Вкладку приложения обновите: RTK Query держит ответ в кэше до перезагрузки страницы.
 

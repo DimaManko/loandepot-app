@@ -41,8 +41,10 @@ export const useSectionScroll = (containerRef) => {
     const sections = sectionsRef.current;
     if (index < 0 || index >= sections.length) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (!isDesktopRef.current) {
-      sections[index]?.scrollIntoView({ behavior: 'smooth' });
+      sections[index]?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
       activeIndexRef.current = index;
       setActiveIndex(index);
       return;
@@ -55,6 +57,14 @@ export const useSectionScroll = (containerRef) => {
     const currentSection = sections[activeIndexRef.current];
     const next = sections[index];
     const direction = index > activeIndexRef.current ? 1 : -1;
+
+    if (reduceMotion) {
+      gsap.set(currentSection, { autoAlpha: 0, yPercent: 0 });
+      gsap.set(next, { autoAlpha: 1, yPercent: 0 });
+      activeIndexRef.current = index;
+      setActiveIndex(index);
+      return;
+    }
 
     isAnimating.current = true;
 
