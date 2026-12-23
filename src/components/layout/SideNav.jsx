@@ -47,7 +47,7 @@ export function SideNav({ variant, label, number, onLogoClick, onNextClick }) {
           type="button"
           onClick={onNextClick}
           aria-label="Следующая страница"
-          className="flex items-center justify-center p-0 leading-none text-brand-gray-light hover:text-brand-purple"
+          className="flex cursor-pointer items-center justify-center p-0 leading-none text-brand-gray-light hover:text-brand-purple"
         >
           <svg
             width="20"
