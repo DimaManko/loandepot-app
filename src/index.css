@@ -1,6 +1,11 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 @theme {
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-roboto: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-mark: 'Mark', 'Roboto', sans-serif;
+  --font-lucida: 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Geneva, Verdana, sans-serif;
   --color-brand-purple-dark: #301a37;
   --color-brand-purple: #6d53af;
   --color-brand-green: #9ec73d;
