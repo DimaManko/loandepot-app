@@ -50,8 +50,8 @@ export function HeroSlider() {
 
     return (
       <div
-        className="flex items-center gap-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
-        style={{ transform: `translateX(-${currentSlide * CARD_STEP}px)` }}
+        className="flex items-center gap-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out lg:[transform:translateX(var(--slide-offset))]"
+        style={{ '--slide-offset': `-${currentSlide * CARD_STEP}px` }}
       >
         {modules.map((module, i) => {
           const isActive = i === currentSlide;
@@ -65,7 +65,7 @@ export function HeroSlider() {
   return (
     <div className="mt-8 w-full lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-[104px]">
       {/* Задали фиксированную высоту h-[307px] вместо min-h */}
-      <div className="flex h-auto w-full max-w-none flex-col overflow-visible bg-brand-purple shadow-2xl lg:h-[307px] lg:w-[1251px] lg:max-w-[1251px] lg:flex-row lg:overflow-hidden">
+      <div className="flex h-auto w-full max-w-none flex-col overflow-visible bg-brand-purple shadow-2xl lg:h-[307px] lg:w-full lg:max-w-[1251px] lg:flex-row lg:overflow-hidden">
         {/* Текстовая навигация */}
         <div className="flex w-full shrink-0 flex-col justify-between px-4 pt-5 pb-4 lg:w-auto lg:justify-start lg:p-0 lg:pt-[50px] lg:pr-0 lg:pb-[47px] lg:pl-[62px]">
           <h2 className="max-w-full font-mark text-[18px] leading-[136%] font-black tracking-[-0.02em] text-white lg:max-w-[286px] lg:text-[28px]">
