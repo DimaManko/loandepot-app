@@ -53,7 +53,7 @@ export function Loader({
     >
       {variant === 'spinner' && (
         <div
-          className={`${sizeClasses[size]} animate-spin rounded-full border-brand-gray-light border-t-brand-purple`}
+          className={`${sizeClasses[size]} rounded-full border-brand-gray-light border-t-brand-purple motion-safe:animate-spin`}
         />
       )}
 
@@ -62,7 +62,7 @@ export function Loader({
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className={`${dotSizeClasses[size]} animate-bounce rounded-full bg-brand-purple`}
+              className={`${dotSizeClasses[size]} rounded-full bg-brand-purple motion-safe:animate-bounce`}
               style={{ animationDelay: `${i * 0.15}s` }}
             />
           ))}
@@ -71,10 +71,10 @@ export function Loader({
 
       {variant === 'skeleton' && (
         <div className="w-full max-w-md space-y-4">
-          <div className="h-4 w-3/4 animate-pulse rounded bg-brand-gray-light" />
-          <div className="h-4 w-full animate-pulse rounded bg-brand-gray-light" />
-          <div className="h-4 w-5/6 animate-pulse rounded bg-brand-gray-light" />
-          <div className="h-40 w-full animate-pulse rounded-lg bg-brand-gray-light" />
+          <div className="h-4 w-3/4 rounded bg-brand-gray-light motion-safe:animate-pulse" />
+          <div className="h-4 w-full rounded bg-brand-gray-light motion-safe:animate-pulse" />
+          <div className="h-4 w-5/6 rounded bg-brand-gray-light motion-safe:animate-pulse" />
+          <div className="h-40 w-full rounded-lg bg-brand-gray-light motion-safe:animate-pulse" />
         </div>
       )}
 

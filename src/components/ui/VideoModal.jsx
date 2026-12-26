@@ -68,7 +68,7 @@ export function VideoModal({
           onClick={onCloseVideoModal}
           type="button"
           aria-label="Закрыть видео"
-          className="absolute top-3 right-3 z-10 flex size-10 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 cursor-pointer"
+          className="absolute top-3 right-3 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <svg
             viewBox="0 0 24 24"
@@ -78,6 +78,7 @@ export function VideoModal({
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
@@ -89,7 +90,7 @@ export function VideoModal({
             src={videoUrl}
             width="100%"
             height="100%"
-            className="absolute inset-0"
+            className="absolute inset-0 block h-full w-full"
             controls={true}
             onTimeUpdate={trackVideo ? handleTimeUpdate : undefined}
           />
