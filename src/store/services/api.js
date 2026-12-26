@@ -12,10 +12,10 @@ export const api = createApi({
     getModuleById: builder.query({
       query: (id) => `/modules/${id}`,
     }),
-    getDataHeroSection: builder.query({
-      query: () => '/heroSection',
+    getHomePage: builder.query({
+      query: () => '/homePage',
     }),
   }),
 });
 
-export const { useGetModulesQuery, useGetDataHeroSectionQuery, useGetModuleByIdQuery } = api;
+export const { useGetModulesQuery, useGetHomePageQuery, useGetModuleByIdQuery } = api;

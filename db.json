@@ -1,301 +1,321 @@
 {
-  "heroSection": {
-    "id": "hero",
-    "nav": {
-      "label": "Show Up. Evolve",
-      "number": "01"
+  "homePage": {
+    "heroSection": {
+      "id": "hero",
+      "nav": {
+        "label": "Show Up. Evolve",
+        "number": "01"
+      },
+      "content": {
+        "title": "Show Up: Evolve",
+        "subtitle": "A retail LO's guide to combating digital disruption",
+        "ctaText": "Get free access",
+        "ctaLink": "#get-access"
+      },
+      "media": {
+        "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80",
+        "imageAlt": "Loan officers working together"
+      },
+      "video": {
+        "playLabel": "Why",
+        "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+      },
+      "exploreControl": {
+        "title": "Explore 8 Educational Modules To Evolve Your Career",
+        "actionText": "EXPLORE ALL MODULES",
+        "link": "/modules"
+      }
     },
-    "content": {
-      "title": "Show Up: Evolve",
-      "subtitle": "A retail LO's guide to combating digital disruption",
-      "ctaText": "Get free access",
-      "ctaLink": "#get-access"
+    "differenceSection": {
+      "id": "difference",
+      "nav": {
+        "label": "Show Up. Evolve",
+        "number": "02"
+      },
+      "content": {
+        "title": "The difference",
+        "subtitle": "A retail LO's guide to combating digital disruption",
+        "clickToShowLabel": "Click to show"
+      },
+      "media": {
+        "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80",
+        "imageAlt": "Loan officers working together"
+      },
+      "video": {
+        "title": "The difference",
+        "description": "Some explanation text",
+        "playLabel": "Play video",
+        "videoUrl": "https://www.youtube.com/embed/JGwWNGJdvx8"
+      },
+      "columns": [
+        {
+          "id": "past",
+          "titleLead": "How loan officer",
+          "verb": "worked",
+          "highlight": "10 years ago",
+          "steps": [
+            {
+              "id": "past-1",
+              "number": "01",
+              "title": "First step with some text",
+              "description": "and explanation"
+            },
+            {
+              "id": "past-2",
+              "number": "02",
+              "title": "Second step with some text",
+              "description": "and explanation"
+            },
+            {
+              "id": "past-3",
+              "number": "03",
+              "title": "Third step with some text",
+              "description": "and explanation"
+            }
+          ]
+        },
+        {
+          "id": "today",
+          "titleLead": "How loan officer",
+          "verb": "works",
+          "highlight": "today",
+          "steps": [
+            {
+              "id": "today-1",
+              "number": "01",
+              "title": "First step with some text",
+              "description": "and explanation"
+            },
+            {
+              "id": "today-2",
+              "number": "02",
+              "title": "Second step with some text",
+              "description": "and explanation"
+            },
+            {
+              "id": "today-3",
+              "number": "03",
+              "title": "Third step with some text",
+              "description": "and explanation"
+            }
+          ]
+        }
+      ]
     },
-    "media": {
-      "imageUrl": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80",
-      "imageAlt": "Loan officers working together"
+    "exploreSection": {
+      "id": "explore",
+      "nav": {
+        "label": "Explore the modules",
+        "number": "03"
+      },
+      "content": {
+        "eyebrow": "showup:evolve",
+        "title": "Explore the Modules",
+        "description": "Fifth step with some text and explanation",
+        "ctaText": "Get access",
+        "ctaLink": "#get-access"
+      },
+      "teacher": {
+        "name": "Alec Hanson",
+        "role": "Your teacher",
+        "quote": "«We have 10 modules, you can see what are they about»",
+        "photoUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+      }
     },
-    "video": {
-      "playLabel": "Why",
-      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+    "joinSection": {
+      "id": "join",
+      "nav": {
+        "label": "Join the Evolution",
+        "number": "04"
+      },
+      "content": {
+        "title": "Join the Evolution",
+        "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Laptop in a dark room",
+        "submitText": "Send",
+        "consentText": "By clicking «Send» I am agreed with Privacy Policy."
+      },
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "My name is",
+          "placeholder": "Your name",
+          "type": "text"
+        },
+        {
+          "name": "role",
+          "label": "And I am",
+          "placeholder": "ex. Retail loan officer",
+          "type": "text"
+        },
+        {
+          "name": "city",
+          "label": "From",
+          "placeholder": "New York",
+          "type": "select",
+          "defaultValue": "new-york"
+        },
+        {
+          "name": "email",
+          "label": "Hit me up here",
+          "placeholder": "Email",
+          "type": "email"
+        },
+        {
+          "name": "phone",
+          "label": "And here",
+          "placeholder": "+1 (__) ___-__",
+          "type": "tel"
+        }
+      ],
+      "cities": [
+        {
+          "value": "new-york",
+          "label": "New York"
+        },
+        {
+          "value": "los-angeles",
+          "label": "Los Angeles"
+        },
+        {
+          "value": "chicago",
+          "label": "Chicago"
+        },
+        {
+          "value": "houston",
+          "label": "Houston"
+        },
+        {
+          "value": "miami",
+          "label": "Miami"
+        },
+        {
+          "value": "dallas",
+          "label": "Dallas"
+        }
+      ]
     },
-    "exploreControl": {
-      "title": "Explore 8 Educational Modules To Evolve Your Career",
-      "actionText": "EXPLORE ALL MODULES",
-      "link": "/modules"
+    "howAreYouSection": {
+      "id": "how-are-you",
+      "nav": {
+        "label": "Reviews",
+        "number": "05"
+      },
+      "content": {
+        "title": "How are you Showing Up & Evolving",
+        "playLabel": "Play video"
+      },
+      "reviews": [
+        {
+          "id": "review-1",
+          "index": 1,
+          "name": "Andrew Jackson",
+          "profession": "Profession",
+          "sourceLabel": "posted from",
+          "sourceName": "instagram",
+          "sourceUrl": "https://instagram.com",
+          "preview": "Preview text of the full story by Andrew.",
+          "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "duration": "3:20",
+          "videoUrl": "https://www.youtube.com/embed/9bZkp7q19f0",
+          "photoUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          "id": "review-2",
+          "index": 2,
+          "name": "Cynthia Weber",
+          "profession": "Profession",
+          "sourceLabel": "posted from",
+          "sourceName": "instagram",
+          "sourceUrl": "https://instagram.com",
+          "preview": "Preview text of the full story by Andrew.",
+          "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "duration": "4:05",
+          "videoUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
+          "photoUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          "id": "review-3",
+          "index": 3,
+          "name": "Owen Thornton",
+          "profession": "Profession",
+          "sourceLabel": "posted from",
+          "sourceName": "instagram",
+          "sourceUrl": "https://instagram.com",
+          "preview": "Preview text of the full story by Andrew.",
+          "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "duration": "2:50",
+          "videoUrl": "https://www.youtube.com/embed/OPf0YbXqDm0",
+          "photoUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          "id": "review-4",
+          "index": 4,
+          "name": "Marion Murphy",
+          "profession": "Profession",
+          "sourceLabel": "posted from",
+          "sourceName": "instagram",
+          "sourceUrl": "https://instagram.com",
+          "preview": "Preview text of the full story by Andrew.",
+          "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "duration": "3:40",
+          "videoUrl": "https://www.youtube.com/embed/fRh_vgS2dFE",
+          "photoUrl": "https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=600&q=80"
+        }
+      ]
+    },
+    "scheduleSection": {
+      "id": "schedule",
+      "nav": {
+        "label": "Contact",
+        "number": "06"
+      },
+      "content": {
+        "title": "Schedule an appointment with Alec",
+        "description": "Some explanation text",
+        "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80",
+        "imageAlt": "A meeting over coffee",
+        "email": "ahanson@loanDepot.com",
+        "phone": "+1 448 9814984",
+        "playLabel": "Play video",
+        "videoUrl": "https://www.youtube.com/embed/RgKAFK5djSk",
+        "formTitle": "Select the time",
+        "submitText": "Schedule"
+      },
+      "socials": [
+        {
+          "id": "facebook",
+          "name": "Facebook",
+          "url": "https://facebook.com"
+        },
+        {
+          "id": "twitter",
+          "name": "Twitter",
+          "url": "https://twitter.com"
+        }
+      ],
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "My name is",
+          "placeholder": "Your name",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "You can contact me here",
+          "placeholder": "Your email",
+          "type": "email"
+        },
+        {
+          "name": "meetingAt",
+          "label": "I want to meet you on",
+          "placeholder": "When?",
+          "type": "datetime",
+          "example": "Today, 15:30"
+        }
+      ]
     }
-  },
-  "differenceSection": {
-    "id": "difference",
-    "nav": {
-      "label": "Show Up. Evolve",
-      "number": "02"
-    },
-    "content": {
-      "title": "The difference",
-      "subtitle": "A retail LO's guide to combating digital disruption",
-      "clickToShowLabel": "Click to show"
-    },
-    "media": {
-      "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80",
-      "imageAlt": "Loan officers working together"
-    },
-    "video": {
-      "title": "The difference",
-      "description": "Some explanation text",
-      "playLabel": "Play video",
-      "videoUrl": "https://www.youtube.com/embed/JGwWNGJdvx8"
-    },
-    "columns": [
-      {
-        "id": "past",
-        "titleLead": "How loan officer",
-        "verb": "worked",
-        "highlight": "10 years ago",
-        "steps": [
-          {
-            "id": "past-1",
-            "number": "01",
-            "title": "First step with some text",
-            "description": "and explanation"
-          },
-          {
-            "id": "past-2",
-            "number": "02",
-            "title": "Second step with some text",
-            "description": "and explanation"
-          },
-          {
-            "id": "past-3",
-            "number": "03",
-            "title": "Third step with some text",
-            "description": "and explanation"
-          }
-        ]
-      },
-      {
-        "id": "today",
-        "titleLead": "How loan officer",
-        "verb": "works",
-        "highlight": "today",
-        "steps": [
-          {
-            "id": "today-1",
-            "number": "01",
-            "title": "First step with some text",
-            "description": "and explanation"
-          },
-          {
-            "id": "today-2",
-            "number": "02",
-            "title": "Second step with some text",
-            "description": "and explanation"
-          },
-          {
-            "id": "today-3",
-            "number": "03",
-            "title": "Third step with some text",
-            "description": "and explanation"
-          }
-        ]
-      }
-    ]
-  },
-  "exploreSection": {
-    "id": "explore",
-    "nav": {
-      "label": "Explore the modules",
-      "number": "03"
-    },
-    "content": {
-      "eyebrow": "showup:evolve",
-      "title": "Explore the Modules",
-      "description": "Fifth step with some text and explanation",
-      "ctaText": "Get access",
-      "ctaLink": "#get-access"
-    },
-    "teacher": {
-      "name": "Alec Hanson",
-      "role": "Your teacher",
-      "quote": "«We have 10 modules, you can see what are they about»",
-      "photoUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
-    }
-  },
-  "joinSection": {
-    "id": "join",
-    "nav": {
-      "label": "Join the Evolution",
-      "number": "04"
-    },
-    "content": {
-      "title": "Join the Evolution",
-      "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
-      "imageAlt": "Laptop in a dark room",
-      "submitText": "Send",
-      "consentText": "By clicking «Send» I am agreed with Privacy Policy."
-    },
-    "fields": [
-      {
-        "name": "fullName",
-        "label": "My name is",
-        "placeholder": "Your name",
-        "type": "text"
-      },
-      {
-        "name": "role",
-        "label": "And I am",
-        "placeholder": "ex. Retail loan officer",
-        "type": "text"
-      },
-      {
-        "name": "city",
-        "label": "From",
-        "placeholder": "New York",
-        "type": "select",
-        "defaultValue": "new-york"
-      },
-      {
-        "name": "email",
-        "label": "Hit me up here",
-        "placeholder": "Email",
-        "type": "email"
-      },
-      {
-        "name": "phone",
-        "label": "And here",
-        "placeholder": "+1 (__) ___-__",
-        "type": "tel"
-      }
-    ],
-    "cities": [
-      { "value": "new-york", "label": "New York" },
-      { "value": "los-angeles", "label": "Los Angeles" },
-      { "value": "chicago", "label": "Chicago" },
-      { "value": "houston", "label": "Houston" },
-      { "value": "miami", "label": "Miami" },
-      { "value": "dallas", "label": "Dallas" }
-    ]
-  },
-  "howAreYouSection": {
-    "id": "how-are-you",
-    "nav": {
-      "label": "Reviews",
-      "number": "05"
-    },
-    "content": {
-      "title": "How are you Showing Up & Evolving",
-      "playLabel": "Play video"
-    },
-    "reviews": [
-      {
-        "id": "review-1",
-        "index": 1,
-        "name": "Andrew Jackson",
-        "profession": "Profession",
-        "sourceLabel": "posted from",
-        "sourceName": "instagram",
-        "sourceUrl": "https://instagram.com",
-        "preview": "Preview text of the full story by Andrew.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-        "duration": "3:20",
-        "videoUrl": "https://www.youtube.com/embed/9bZkp7q19f0",
-        "photoUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        "id": "review-2",
-        "index": 2,
-        "name": "Cynthia Weber",
-        "profession": "Profession",
-        "sourceLabel": "posted from",
-        "sourceName": "instagram",
-        "sourceUrl": "https://instagram.com",
-        "preview": "Preview text of the full story by Andrew.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-        "duration": "4:05",
-        "videoUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
-        "photoUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        "id": "review-3",
-        "index": 3,
-        "name": "Owen Thornton",
-        "profession": "Profession",
-        "sourceLabel": "posted from",
-        "sourceName": "instagram",
-        "sourceUrl": "https://instagram.com",
-        "preview": "Preview text of the full story by Andrew.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-        "duration": "2:50",
-        "videoUrl": "https://www.youtube.com/embed/OPf0YbXqDm0",
-        "photoUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        "id": "review-4",
-        "index": 4,
-        "name": "Marion Murphy",
-        "profession": "Profession",
-        "sourceLabel": "posted from",
-        "sourceName": "instagram",
-        "sourceUrl": "https://instagram.com",
-        "preview": "Preview text of the full story by Andrew.",
-        "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-        "duration": "3:40",
-        "videoUrl": "https://www.youtube.com/embed/fRh_vgS2dFE",
-        "photoUrl": "https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=600&q=80"
-      }
-    ]
-  },
-  "scheduleSection": {
-    "id": "schedule",
-    "nav": {
-      "label": "Contact",
-      "number": "06"
-    },
-    "content": {
-      "title": "Schedule an appointment with Alec",
-      "description": "Some explanation text",
-      "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=80",
-      "imageAlt": "A meeting over coffee",
-      "email": "ahanson@loanDepot.com",
-      "phone": "+1 448 9814984",
-      "playLabel": "Play video",
-      "videoUrl": "https://www.youtube.com/embed/RgKAFK5djSk",
-      "formTitle": "Select the time",
-      "submitText": "Schedule"
-    },
-    "socials": [
-      {
-        "id": "facebook",
-        "name": "Facebook",
-        "url": "https://facebook.com"
-      },
-      {
-        "id": "twitter",
-        "name": "Twitter",
-        "url": "https://twitter.com"
-      }
-    ],
-    "fields": [
-      {
-        "name": "fullName",
-        "label": "My name is",
-        "placeholder": "Your name",
-        "type": "text"
-      },
-      {
-        "name": "email",
-        "label": "You can contact me here",
-        "placeholder": "Your email",
-        "type": "email"
-      },
-      {
-        "name": "meetingAt",
-        "label": "I want to meet you on",
-        "placeholder": "When?",
-        "type": "datetime",
-        "example": "Today, 15:30"
-      }
-    ]
   },
   "modules": [
     {
